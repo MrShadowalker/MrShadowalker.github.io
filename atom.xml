@@ -10,7 +10,26 @@
   <rights>All rights reserved 2026, Shadowalker</rights>
   <subtitle>生活家 程序猿 摄影狮</subtitle>
   <title>Shadow.Net</title>
-  <updated>2026-11-28T01:00:00.000Z</updated>
+  <updated>2026-11-29T01:00:00.000Z</updated>
+  <entry>
+    <author>
+      <name>Shadowalker</name>
+    </author>
+    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
+    <category term="权限" scheme="https://chenzihao.me/tags/%E6%9D%83%E9%99%90/"/>
+    <category term="审批" scheme="https://chenzihao.me/tags/%E5%AE%A1%E6%89%B9/"/>
+    <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
+    <id>https://chenzihao.me/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html</id>
+    <link href="https://chenzihao.me/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html"/>
+    <published>2026-11-29T01:00:00.000Z</published>
+    <summary>AI 全栈开发第 34 天：让模型提议、租户资源授权、人审动作快照和业务服务最终校验形成闭环；用生产配置发布示例、状态机和故障验收表解释审批后的变更与撤销，附有来源的面试题。</summary>
+    <title>Agent 工具权限与审批怎样落地：资源授权、动作快照与执行前复核</title>
+    <updated>2026-11-29T01:00:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Shadowalker</name>
@@ -131,9 +150,9 @@
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
     <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
+    <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <category term="部署" scheme="https://chenzihao.me/tags/%E9%83%A8%E7%BD%B2/"/>
     <category term="性能" scheme="https://chenzihao.me/tags/%E6%80%A7%E8%83%BD/"/>
-    <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <id>https://chenzihao.me/articles/AI-Model-Gateway-Deployment-Load-Test-Security-Gates.html</id>
     <link href="https://chenzihao.me/articles/AI-Model-Gateway-Deployment-Load-Test-Security-Gates.html"/>
     <published>2026-11-22T01:00:00.000Z</published>
@@ -345,23 +364,5 @@
     <summary>AI 全栈开发第 15 天：用一个可运行的 FastAPI 夹具，把认证租户、知识检索、模型能力路由、预算准入和 Trace 串成后端请求链。</summary>
     <title>AI 服务第一层怎么写：用 FastAPI 跑通租户、检索、路由与 Trace</title>
     <updated>2026-11-21T01:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Shadowalker</name>
-    </author>
-    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
-    <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
-    <category term="RAG" scheme="https://chenzihao.me/tags/RAG/"/>
-    <category term="多租户" scheme="https://chenzihao.me/tags/%E5%A4%9A%E7%A7%9F%E6%88%B7/"/>
-    <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week2-Gateway-Review-Quiz.html</id>
-    <link href="https://chenzihao.me/articles/AI-Agent-Fullstack-Week2-Gateway-Review-Quiz.html"/>
-    <published>2026-11-09T01:00:00.000Z</published>
-    <summary>复盘 AI 全栈开发第 8–13 天，用一个本地多租户知识助手夹具验收检索、缓存、路由、成本、限流和模型注册表，附八道小测与四道有来源的面试题。</summary>
-    <title>AI 全栈开发第二周验收：从检索到模型网关的一次故障演练</title>
-    <updated>2026-11-09T01:00:00.000Z</updated>
   </entry>
 </feed>
