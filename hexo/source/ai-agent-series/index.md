@@ -67,6 +67,7 @@ comments: true
 - **Day 32｜[工具 Schema 怎么升级：注册、发现、版本快照与兼容性](/articles/AI-Agent-Tool-Schema-Registry-Version-Compatibility.html)**
 - **Day 33｜[Agent 工具执行器怎样处理超时、重复调用与错误分类](/articles/AI-Agent-Tool-Executor-Timeout-Dedup-Error-Taxonomy.html)**
 - **Day 34｜[Agent 工具权限与审批怎样落地：资源授权、动作快照与执行前复核](/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html)**
+- **Day 35｜[AI 全栈开发第五周验收：从工具提议到审批执行的故障演练](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)**
 
 补刊记录：Day 15–25 对应 2026 年 11 月 10–20 日的学习安排，于 11 月 21 日集中补刊；各文资料与面试题均标注实际检索日期。Day 26 对应 11 月 21 日。
 
@@ -123,7 +124,7 @@ comments: true
 - Day 32：[工具 Schema 注册、发现、版本快照与兼容性](/articles/AI-Agent-Tool-Schema-Registry-Version-Compatibility.html)
 - Day 33：[工具执行账本、超时后结果未知、重复调用与错误分类](/articles/AI-Agent-Tool-Executor-Timeout-Dedup-Error-Taxonomy.html)
 - Day 34：[工具权限、动作快照、人工审批与执行前复核](/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html)
-- Day 35：第五周复盘与小测
+- Day 35：[第五周复盘、工具链故障演练与八道小测](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)
 - Day 36-37：工具失败恢复与结果回填
 - Day 38-44：ReAct、Planner、Workflow 与 Agent 的边界
 - Day 45-51：任务状态机、暂停、取消、重试和可恢复执行
