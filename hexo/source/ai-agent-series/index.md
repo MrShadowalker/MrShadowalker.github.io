@@ -69,6 +69,7 @@ comments: true
 - **Day 34｜[Agent 工具权限与审批怎样落地：资源授权、动作快照与执行前复核](/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html)**
 - **Day 35｜[AI 全栈开发第五周验收：从工具提议到审批执行的故障演练](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)**
 - **Day 36｜[Agent 工具失败后怎么恢复：错误契约、有限修正与停机条件](/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html)**
+- **Day 37｜[Agent 工具结果怎样安全回填：校验、脱敏与继续生成](/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html)**
 
 补刊记录：Day 15–25 对应 2026 年 11 月 10–20 日的学习安排，于 11 月 21 日集中补刊；各文资料与面试题均标注实际检索日期。Day 26 对应 11 月 21 日。
 
@@ -127,7 +128,7 @@ comments: true
 - Day 34：[工具权限、动作快照、人工审批与执行前复核](/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html)
 - Day 35：[第五周复盘、工具链故障演练与八道小测](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)
 - Day 36：[工具失败恢复、错误契约、有限修正与停机条件](/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html)
-- Day 37：工具结果校验、回填与继续生成
+- Day 37：[工具结果校验、脱敏、回填与继续生成](/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html)
 - Day 38-44：ReAct、Planner、Workflow 与 Agent 的边界
 - Day 45-51：任务状态机、暂停、取消、重试和可恢复执行
 - Day 52-56：短期记忆、长期记忆和上下文压缩
