@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, Shadowalker</rights>
   <subtitle>生活家 程序猿 摄影狮</subtitle>
   <title>Shadow.Net</title>
-  <updated>2026-12-02T01:00:00.000Z</updated>
+  <updated>2026-12-03T01:00:00.000Z</updated>
+  <entry>
+    <author>
+      <name>Shadowalker</name>
+    </author>
+    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
+    <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
+    <category term="Planner" scheme="https://chenzihao.me/tags/Planner/"/>
+    <id>https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html</id>
+    <link href="https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html"/>
+    <published>2026-12-03T01:00:00.000Z</published>
+    <summary>AI 全栈开发第 38 天：用同一差旅政策场景比较固定 Workflow、ReAct 和先规划后执行，定义模型可决定什么、代码必须控制什么，以及上线前的对照评测。</summary>
+    <title>Workflow、ReAct、Planner 怎么选：把控制权放在可验证的地方</title>
+    <updated>2026-12-03T01:00:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Shadowalker</name>
@@ -38,8 +56,8 @@
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
-    <category term="错误恢复" scheme="https://chenzihao.me/tags/%E9%94%99%E8%AF%AF%E6%81%A2%E5%A4%8D/"/>
     <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
+    <category term="错误恢复" scheme="https://chenzihao.me/tags/%E9%94%99%E8%AF%AF%E6%81%A2%E5%A4%8D/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html"/>
     <published>2026-12-01T01:00:00.000Z</published>
@@ -56,8 +74,8 @@
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
-    <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
+    <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
     <category term="审批" scheme="https://chenzihao.me/tags/%E5%AE%A1%E6%89%B9/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html"/>
@@ -75,8 +93,8 @@
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
-    <category term="权限" scheme="https://chenzihao.me/tags/%E6%9D%83%E9%99%90/"/>
     <category term="审批" scheme="https://chenzihao.me/tags/%E5%AE%A1%E6%89%B9/"/>
+    <category term="权限" scheme="https://chenzihao.me/tags/%E6%9D%83%E9%99%90/"/>
     <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Authorization-Approval-Action-Snapshot.html"/>
@@ -187,8 +205,8 @@
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
-    <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
     <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
+    <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week4-Chat-Gateway-Review-Quiz.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Fullstack-Week4-Chat-Gateway-Review-Quiz.html"/>
     <published>2026-11-23T01:00:00.000Z</published>
@@ -203,8 +221,8 @@
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
+    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <category term="部署" scheme="https://chenzihao.me/tags/%E9%83%A8%E7%BD%B2/"/>
     <category term="性能" scheme="https://chenzihao.me/tags/%E6%80%A7%E8%83%BD/"/>
@@ -291,8 +309,8 @@
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
     <category term="多租户" scheme="https://chenzihao.me/tags/%E5%A4%9A%E7%A7%9F%E6%88%B7/"/>
+    <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
     <category term="ModelClient" scheme="https://chenzihao.me/tags/ModelClient/"/>
     <id>https://chenzihao.me/articles/AI-Conversation-Service-Vertical-Slice.html</id>
     <link href="https://chenzihao.me/articles/AI-Conversation-Service-Vertical-Slice.html"/>
@@ -350,23 +368,6 @@
     <published>2026-11-14T01:00:00.000Z</published>
     <summary>AI 全栈开发第 19 天：把 Agent 输出建成可持久化事件流，讲清 SSE 游标、Last-Event-ID、跨租户授权、断线重放和任务取消，并附三道有来源的面试题。</summary>
     <title>Agent 流式输出怎样可恢复：SSE 事件、断点续传与取消边界</title>
-    <updated>2026-11-21T01:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Shadowalker</name>
-    </author>
-    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="异步任务" scheme="https://chenzihao.me/tags/%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1/"/>
-    <category term="Outbox" scheme="https://chenzihao.me/tags/Outbox/"/>
-    <category term="Worker" scheme="https://chenzihao.me/tags/Worker/"/>
-    <id>https://chenzihao.me/articles/AI-Durable-Worker-Outbox-Lease-Retry.html</id>
-    <link href="https://chenzihao.me/articles/AI-Durable-Worker-Outbox-Lease-Retry.html"/>
-    <published>2026-11-13T01:00:00.000Z</published>
-    <summary>AI 全栈开发第 18 天：把持久化 Agent 任务交给 Worker，处理任务已落库但消息未发、重复投递、租约过期、旧 Worker 写回及失败重试。</summary>
-    <title>异步 Worker 怎么可靠执行：租约、Outbox 与有界重试</title>
     <updated>2026-11-21T01:00:00.000Z</updated>
   </entry>
 </feed>

@@ -70,6 +70,7 @@ comments: true
 - **Day 35｜[AI 全栈开发第五周验收：从工具提议到审批执行的故障演练](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)**
 - **Day 36｜[Agent 工具失败后怎么恢复：错误契约、有限修正与停机条件](/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html)**
 - **Day 37｜[Agent 工具结果怎样安全回填：校验、脱敏与继续生成](/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html)**
+- **Day 38｜[Workflow、ReAct、Planner 怎么选：把控制权放在可验证的地方](/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html)**
 
 补刊记录：Day 15–25 对应 2026 年 11 月 10–20 日的学习安排，于 11 月 21 日集中补刊；各文资料与面试题均标注实际检索日期。Day 26 对应 11 月 21 日。
 
@@ -129,7 +130,8 @@ comments: true
 - Day 35：[第五周复盘、工具链故障演练与八道小测](/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html)
 - Day 36：[工具失败恢复、错误契约、有限修正与停机条件](/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html)
 - Day 37：[工具结果校验、脱敏、回填与继续生成](/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html)
-- Day 38-44：ReAct、Planner、Workflow 与 Agent 的边界
+- Day 38：[Workflow、ReAct、Planner 的控制权边界与选型](/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html)
+- Day 39-44：ReAct 循环、Planner/Executor 与 Workflow 编排实践
 - Day 45-51：任务状态机、暂停、取消、重试和可恢复执行
 - Day 52-56：短期记忆、长期记忆和上下文压缩
 - Day 57-60：MCP、Pi、Claude Code、ChatGPT Agent 对照实践与阶段项目二
