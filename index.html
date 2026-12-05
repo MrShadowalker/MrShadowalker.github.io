@@ -117,6 +117,65 @@ var _hmt = _hmt || [];
     
     
     <article
+  id="post-AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract"
+  class="article article-type-post"
+  itemscope
+  itemprop="blogPost"
+  data-scroll-reveal
+>
+  <div class="article-inner">
+    
+    <header class="article-header">
+       
+<h2 itemprop="name">
+  <a class="article-title" href="/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html"
+    >Planner 的计划怎样真正可执行：DAG 校验、证据绑定与有界重规划</a> 
+</h2>
+ 
+
+      
+    </header>
+     
+    <div class="article-meta">
+      <a href="/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html" class="article-date">
+  <time datetime="2026-12-05T01:00:00.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+ 
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/AI%E5%B7%A5%E7%A8%8B/">AI工程</a>
+  </div>
+   
+    </div>
+      
+    <div class="article-entry" itemprop="articleBody">
+       
+  <p><a href="/articles/AI-Agent-ReAct-Observation-Progress-Stop-Contract.html">第 39 天</a>让 ReAct 每读到一条新证据再选下一步。今天换一个任务：“比较华东、华南和总部差旅政策，给出配置迁移草案。”三个部门的政策可以分别读取，版本对比必须等读取完成；中间若发现某部门权限不足或政策版本变化，原计划还应能解释哪些步骤有效、哪些需要重做。</p>
+<p>这就是 Planner → Executor 的切入点：<strong>模型提出计划，代码验证并调度计划；计划文本本身不代表工具已执行，也不授予权限。</strong><a href="/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html">第 38 天</a>已讲何时选择该模式；本文聚焦计划结构、依赖图与重规划。下文的字段、伪代码和验收表均为课程工程设计，尚未在本仓库运行。</p> 
+      <a class="article-more-link" href="/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html"
+        >阅读更多...</a
+      >
+       
+      <!-- reward -->
+      
+    </div>
+    
+
+    <!-- copyright -->
+    
+    <footer class="article-footer">
+       
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Executor/" rel="tag">Executor</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Planner/" rel="tag">Planner</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Workflow/" rel="tag">Workflow</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
+
+    </footer>
+  </div>
+
+    
+ 
+    
+</article>
+
+    
+    <article
   id="post-AI-Agent-ReAct-Observation-Progress-Stop-Contract"
   class="article article-type-post"
   itemscope
@@ -637,65 +696,6 @@ var _hmt = _hmt || [];
     <footer class="article-footer">
        
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java/" rel="tag">Java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Tool-Calling/" rel="tag">Tool Calling</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E5%85%B7%E5%A5%91%E7%BA%A6/" rel="tag">工具契约</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
-
-    </footer>
-  </div>
-
-    
- 
-    
-</article>
-
-    
-    <article
-  id="post-AI-Model-Gateway-Stage1-Delivery-Acceptance"
-  class="article article-type-post"
-  itemscope
-  itemprop="blogPost"
-  data-scroll-reveal
->
-  <div class="article-inner">
-    
-    <header class="article-header">
-       
-<h2 itemprop="name">
-  <a class="article-title" href="/articles/AI-Model-Gateway-Stage1-Delivery-Acceptance.html"
-    >阶段项目一验收：多租户模型网关的最小交付与真实进度</a> 
-</h2>
- 
-
-      
-    </header>
-     
-    <div class="article-meta">
-      <a href="/articles/AI-Model-Gateway-Stage1-Delivery-Acceptance.html" class="article-date">
-  <time datetime="2026-11-25T01:00:00.000Z" itemprop="datePublished">2026-11-25</time>
-</a>
- 
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/AI%E5%B7%A5%E7%A8%8B/">AI工程</a>
-  </div>
-   
-    </div>
-      
-    <div class="article-entry" itemprop="articleBody">
-       
-  <p>第一个三十天的阶段产物应是<strong>统一 <code>ModelClient</code> 与最小对话服务</strong>，模型网关负责在其中完成模型选择、预算准入、事件归一化和用量对账。今天把分散在前 29 天的契约收成一个可以提交、运行和验收的项目，而不是再画一张平台全景图。</p>
-<p>先说明本系列当前的证据边界：在共享博客仓库里，我能核查到文章与生成页面，<strong>未见独立网关程序、测试报告或运行证据</strong>。这不排除读者在其他仓库实现了项目；只是不能据此宣称本阶段代码已通过验收。下文明确最小交付物、运行命令的约定与当前判定。</p> 
-      <a class="article-more-link" href="/articles/AI-Model-Gateway-Stage1-Delivery-Acceptance.html"
-        >阅读更多...</a
-      >
-       
-      <!-- reward -->
-      
-    </div>
-    
-
-    <!-- copyright -->
-    
-    <footer class="article-footer">
-       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/ModelClient/" rel="tag">ModelClient</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/" rel="tag">对话服务</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/" rel="tag">模型网关</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%98%B6%E6%AE%B5%E9%A1%B9%E7%9B%AE/" rel="tag">阶段项目</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%AA%8C%E6%94%B6/" rel="tag">验收</a></li></ul>
 
     </footer>
   </div>
