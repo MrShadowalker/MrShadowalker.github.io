@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, Shadowalker</rights>
   <subtitle>生活家 程序猿 摄影狮</subtitle>
   <title>Shadow.Net</title>
-  <updated>2026-12-05T01:00:00.000Z</updated>
+  <updated>2026-12-06T01:00:00.000Z</updated>
+  <entry>
+    <author>
+      <name>Shadowalker</name>
+    </author>
+    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
+    <category term="Worker" scheme="https://chenzihao.me/tags/Worker/"/>
+    <category term="Critic" scheme="https://chenzihao.me/tags/Critic/"/>
+    <id>https://chenzihao.me/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html</id>
+    <link href="https://chenzihao.me/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html"/>
+    <published>2026-12-06T01:00:00.000Z</published>
+    <summary>AI 全栈开发第 41 天：让并行 Worker 交付不可变证据，由 Join 节点检查范围、版本和冲突，再用确定性门槛与 Critic 决定补证、停机或发布结论。</summary>
+    <title>多个 Worker 查到不同答案怎么办：证据归并、冲突分级与 Critic 验收</title>
+    <updated>2026-12-06T01:00:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Shadowalker</name>
@@ -55,9 +73,9 @@
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
     <category term="Planner" scheme="https://chenzihao.me/tags/Planner/"/>
     <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
-    <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html"/>
     <published>2026-12-03T01:00:00.000Z</published>
@@ -73,8 +91,8 @@
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
+    <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="工具结果" scheme="https://chenzihao.me/tags/%E5%B7%A5%E5%85%B7%E7%BB%93%E6%9E%9C/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html"/>
@@ -91,8 +109,8 @@
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
+    <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="错误恢复" scheme="https://chenzihao.me/tags/%E9%94%99%E8%AF%AF%E6%81%A2%E5%A4%8D/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html"/>
@@ -257,8 +275,8 @@
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
+    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <category term="部署" scheme="https://chenzihao.me/tags/%E9%83%A8%E7%BD%B2/"/>
     <category term="性能" scheme="https://chenzihao.me/tags/%E6%80%A7%E8%83%BD/"/>
@@ -353,23 +371,6 @@
     <published>2026-11-17T01:00:00.000Z</published>
     <summary>AI 全栈开发第 22 天：把会话消息、任务状态、持久化事件和统一 ModelClient 接成最小纵向链路，解决重复提交、版本固定、上下文构建与租户隔离。</summary>
     <title>最小对话服务怎样贯通：会话、消息、任务与 ModelClient</title>
-    <updated>2026-11-21T01:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Shadowalker</name>
-    </author>
-    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
-    <category term="任务系统" scheme="https://chenzihao.me/tags/%E4%BB%BB%E5%8A%A1%E7%B3%BB%E7%BB%9F/"/>
-    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
-    <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week3-Service-Review-Quiz.html</id>
-    <link href="https://chenzihao.me/articles/AI-Agent-Fullstack-Week3-Service-Review-Quiz.html"/>
-    <published>2026-11-16T01:00:00.000Z</published>
-    <summary>复盘 AI 全栈开发第 15–20 天，用一个多租户任务夹具验收 API 幂等、PostgreSQL 持久化、Outbox、Worker 租约、SSE 恢复和前端状态，附八道小测及三道有来源的面试题。</summary>
-    <title>AI 全栈开发第三周验收：从 API 到 Worker、SSE 的故障演练</title>
     <updated>2026-11-21T01:00:00.000Z</updated>
   </entry>
 </feed>

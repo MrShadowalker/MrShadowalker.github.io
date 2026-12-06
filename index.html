@@ -117,6 +117,65 @@ var _hmt = _hmt || [];
     
     
     <article
+  id="post-AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate"
+  class="article article-type-post"
+  itemscope
+  itemprop="blogPost"
+  data-scroll-reveal
+>
+  <div class="article-inner">
+    
+    <header class="article-header">
+       
+<h2 itemprop="name">
+  <a class="article-title" href="/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html"
+    >多个 Worker 查到不同答案怎么办：证据归并、冲突分级与 Critic 验收</a> 
+</h2>
+ 
+
+      
+    </header>
+     
+    <div class="article-meta">
+      <a href="/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html" class="article-date">
+  <time datetime="2026-12-06T01:00:00.000Z" itemprop="datePublished">2026-12-06</time>
+</a>
+ 
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/AI%E5%B7%A5%E7%A8%8B/">AI工程</a>
+  </div>
+   
+    </div>
+      
+    <div class="article-entry" itemprop="articleBody">
+       
+  <p><a href="/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html">第 40 天</a>把 Planner 草稿校验成可执行 DAG，并让 Executor 只派发依赖已完成的步骤。今天接着处理另一半：华东、华南、总部三个只读 Worker 都返回了结果，能否立刻让模型写“差旅政策迁移草案”？</p>
+<p>假设华南 Worker 找到“华南住宿上限 650 元”，总部 Worker 找到“全员住宿上限 600 元”，两份材料都在有效期内。<strong>并行返回两条记录，不等于我们已经知道哪条适用于华南员工。</strong>如果没有可核验的例外或优先级规则，就应保留冲突，不能让“裁决 Agent”凭语气选一个。本文设计一个 Join → 校验 → 补证&#x2F;停机的应用侧契约；字段、伪代码与练习断言是课程设计，尚未在本仓库实现。</p> 
+      <a class="article-more-link" href="/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html"
+        >阅读更多...</a
+      >
+       
+      <!-- reward -->
+      
+    </div>
+    
+
+    <!-- copyright -->
+    
+    <footer class="article-footer">
+       
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Critic/" rel="tag">Critic</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Worker/" rel="tag">Worker</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Workflow/" rel="tag">Workflow</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
+
+    </footer>
+  </div>
+
+    
+ 
+    
+</article>
+
+    
+    <article
   id="post-AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract"
   class="article article-type-post"
   itemscope
@@ -637,65 +696,6 @@ var _hmt = _hmt || [];
     <footer class="article-footer">
        
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Schema/" rel="tag">Schema</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Tool-Calling/" rel="tag">Tool Calling</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E5%85%B7%E6%B3%A8%E5%86%8C%E8%A1%A8/" rel="tag">工具注册表</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%89%88%E6%9C%AC%E6%B2%BB%E7%90%86/" rel="tag">版本治理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
-
-    </footer>
-  </div>
-
-    
- 
-    
-</article>
-
-    
-    <article
-  id="post-AI-Agent-Tool-Calling-Proposal-Execution-Contract"
-  class="article article-type-post"
-  itemscope
-  itemprop="blogPost"
-  data-scroll-reveal
->
-  <div class="article-inner">
-    
-    <header class="article-header">
-       
-<h2 itemprop="name">
-  <a class="article-title" href="/articles/AI-Agent-Tool-Calling-Proposal-Execution-Contract.html"
-    >Tool Calling 第一课：模型提议如何变成受控工具调用</a> 
-</h2>
- 
-
-      
-    </header>
-     
-    <div class="article-meta">
-      <a href="/articles/AI-Agent-Tool-Calling-Proposal-Execution-Contract.html" class="article-date">
-  <time datetime="2026-11-26T01:00:00.000Z" itemprop="datePublished">2026-11-26</time>
-</a>
- 
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/AI%E5%B7%A5%E7%A8%8B/">AI工程</a>
-  </div>
-   
-    </div>
-      
-    <div class="article-entry" itemprop="articleBody">
-       
-  <p>进入第二个月，我们要把第一个月的 <code>ModelClient</code> 接到<strong>受控工具</strong>上。最容易写错的地方是把模型返回的“我要调用某个函数”当成函数已经执行。对于自定义工具，模型只产生候选调用；应用收集参数、校验、授权、执行，并将结果用原调用 ID 交还模型。这个往返才是 Tool Calling 的最小闭环。</p>
-<p>本文只做一个只读工具 <code>lookup_policy_v1</code>，聚焦协议和执行边界。已有的<a href="/articles/Agent-Tool-Calling-Security.html">工具安全总览</a>覆盖权限、审批与审计原则；今天把这些原则落成可实现的调用记录和失败路径。第 30 天的模型网关项目仍需独立实现与验收，本文不把工具示例说成它已交付。</p> 
-      <a class="article-more-link" href="/articles/AI-Agent-Tool-Calling-Proposal-Execution-Contract.html"
-        >阅读更多...</a
-      >
-       
-      <!-- reward -->
-      
-    </div>
-    
-
-    <!-- copyright -->
-    
-    <footer class="article-footer">
-       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java/" rel="tag">Java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Tool-Calling/" rel="tag">Tool Calling</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E5%85%B7%E5%A5%91%E7%BA%A6/" rel="tag">工具契约</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
 
     </footer>
   </div>
