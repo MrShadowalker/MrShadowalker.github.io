@@ -10,15 +10,34 @@
   <rights>All rights reserved 2026, Shadowalker</rights>
   <subtitle>生活家 程序猿 摄影狮</subtitle>
   <title>Shadow.Net</title>
-  <updated>2026-12-06T01:00:00.000Z</updated>
+  <updated>2026-12-07T01:00:00.000Z</updated>
   <entry>
     <author>
       <name>Shadowalker</name>
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
+    <category term="评测" scheme="https://chenzihao.me/tags/%E8%AF%84%E6%B5%8B/"/>
+    <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html</id>
+    <link href="https://chenzihao.me/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html"/>
+    <published>2026-12-07T01:00:00.000Z</published>
+    <summary>AI 全栈开发第 42 天：复盘失败恢复、工具结果回填、ReAct、Planner DAG 与多 Worker 归并，设计可复跑的故障矩阵、八道小测和四道有来源的面试题。</summary>
+    <title>AI 全栈开发第六周验收：从工具失败到多 Worker 裁决的一次故障演练</title>
+    <updated>2026-12-07T01:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Shadowalker</name>
+    </author>
+    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
     <category term="Worker" scheme="https://chenzihao.me/tags/Worker/"/>
     <category term="Critic" scheme="https://chenzihao.me/tags/Critic/"/>
@@ -35,11 +54,11 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
+    <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
     <category term="Planner" scheme="https://chenzihao.me/tags/Planner/"/>
     <category term="Executor" scheme="https://chenzihao.me/tags/Executor/"/>
-    <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html"/>
     <published>2026-12-05T01:00:00.000Z</published>
@@ -53,8 +72,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
     <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
     <category term="证据链" scheme="https://chenzihao.me/tags/%E8%AF%81%E6%8D%AE%E9%93%BE/"/>
@@ -71,11 +90,11 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
-    <category term="Planner" scheme="https://chenzihao.me/tags/Planner/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Workflow" scheme="https://chenzihao.me/tags/Workflow/"/>
+    <category term="Planner" scheme="https://chenzihao.me/tags/Planner/"/>
+    <category term="ReAct" scheme="https://chenzihao.me/tags/ReAct/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Workflow-ReAct-Planner-Control-Boundary.html"/>
     <published>2026-12-03T01:00:00.000Z</published>
@@ -89,10 +108,10 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
+    <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
     <category term="工具结果" scheme="https://chenzihao.me/tags/%E5%B7%A5%E5%85%B7%E7%BB%93%E6%9E%9C/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Result-Validation-Provider-Reply-Continuation.html"/>
@@ -107,10 +126,10 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
+    <category term="Runtime" scheme="https://chenzihao.me/tags/Runtime/"/>
     <category term="错误恢复" scheme="https://chenzihao.me/tags/%E9%94%99%E8%AF%AF%E6%81%A2%E5%A4%8D/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html</id>
     <link href="https://chenzihao.me/articles/AI-Agent-Tool-Failure-Recovery-Decision-Contract.html"/>
@@ -125,10 +144,10 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="审批" scheme="https://chenzihao.me/tags/%E5%AE%A1%E6%89%B9/"/>
     <id>https://chenzihao.me/articles/AI-Agent-Fullstack-Week5-Tool-Approval-Review-Quiz.html</id>
@@ -144,8 +163,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="审批" scheme="https://chenzihao.me/tags/%E5%AE%A1%E6%89%B9/"/>
     <category term="权限" scheme="https://chenzihao.me/tags/%E6%9D%83%E9%99%90/"/>
@@ -163,8 +182,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="执行器" scheme="https://chenzihao.me/tags/%E6%89%A7%E8%A1%8C%E5%99%A8/"/>
     <category term="幂等" scheme="https://chenzihao.me/tags/%E5%B9%82%E7%AD%89/"/>
@@ -181,8 +200,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="工具注册表" scheme="https://chenzihao.me/tags/%E5%B7%A5%E5%85%B7%E6%B3%A8%E5%86%8C%E8%A1%A8/"/>
     <category term="Schema" scheme="https://chenzihao.me/tags/Schema/"/>
@@ -200,8 +219,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
+    <category term="Agent" scheme="https://chenzihao.me/tags/Agent/"/>
     <category term="Tool Calling" scheme="https://chenzihao.me/tags/Tool-Calling/"/>
     <category term="工具契约" scheme="https://chenzihao.me/tags/%E5%B7%A5%E5%85%B7%E5%A5%91%E7%BA%A6/"/>
     <category term="Java" scheme="https://chenzihao.me/tags/Java/"/>
@@ -256,8 +275,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="周复盘" scheme="https://chenzihao.me/tags/%E5%91%A8%E5%A4%8D%E7%9B%98/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
     <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
     <category term="故障演练" scheme="https://chenzihao.me/tags/%E6%95%85%E9%9A%9C%E6%BC%94%E7%BB%83/"/>
@@ -274,9 +293,9 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
+    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="模型网关" scheme="https://chenzihao.me/tags/%E6%A8%A1%E5%9E%8B%E7%BD%91%E5%85%B3/"/>
-    <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
     <category term="安全" scheme="https://chenzihao.me/tags/%E5%AE%89%E5%85%A8/"/>
     <category term="部署" scheme="https://chenzihao.me/tags/%E9%83%A8%E7%BD%B2/"/>
     <category term="性能" scheme="https://chenzihao.me/tags/%E6%80%A7%E8%83%BD/"/>
@@ -310,8 +329,8 @@
     </author>
     <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
     <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="SSE" scheme="https://chenzihao.me/tags/SSE/"/>
+    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
     <category term="React" scheme="https://chenzihao.me/tags/React/"/>
     <category term="TypeScript" scheme="https://chenzihao.me/tags/TypeScript/"/>
     <category term="前端" scheme="https://chenzihao.me/tags/%E5%89%8D%E7%AB%AF/"/>
@@ -355,22 +374,5 @@
     <summary>AI 全栈开发第 23 天，将最小对话服务接入模型网关：统一供应商请求、流式事件、结构化输出、错误和用量，同时保存原始证据。</summary>
     <title>最小对话服务接入多模型：适配器、事件流与用量归一化</title>
     <updated>2026-11-21T12:50:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Shadowalker</name>
-    </author>
-    <category term="AI工程" scheme="https://chenzihao.me/categories/AI%E5%B7%A5%E7%A8%8B/"/>
-    <category term="AI全栈" scheme="https://chenzihao.me/tags/AI%E5%85%A8%E6%A0%88/"/>
-    <category term="面试" scheme="https://chenzihao.me/tags/%E9%9D%A2%E8%AF%95/"/>
-    <category term="多租户" scheme="https://chenzihao.me/tags/%E5%A4%9A%E7%A7%9F%E6%88%B7/"/>
-    <category term="对话服务" scheme="https://chenzihao.me/tags/%E5%AF%B9%E8%AF%9D%E6%9C%8D%E5%8A%A1/"/>
-    <category term="ModelClient" scheme="https://chenzihao.me/tags/ModelClient/"/>
-    <id>https://chenzihao.me/articles/AI-Conversation-Service-Vertical-Slice.html</id>
-    <link href="https://chenzihao.me/articles/AI-Conversation-Service-Vertical-Slice.html"/>
-    <published>2026-11-17T01:00:00.000Z</published>
-    <summary>AI 全栈开发第 22 天：把会话消息、任务状态、持久化事件和统一 ModelClient 接成最小纵向链路，解决重复提交、版本固定、上下文构建与租户隔离。</summary>
-    <title>最小对话服务怎样贯通：会话、消息、任务与 ModelClient</title>
-    <updated>2026-11-21T01:00:00.000Z</updated>
   </entry>
 </feed>

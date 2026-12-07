@@ -74,6 +74,7 @@ comments: true
 - **Day 39｜[ReAct 循环怎样知道该继续还是结束：证据槽位与进展门槛](/articles/AI-Agent-ReAct-Observation-Progress-Stop-Contract.html)**
 - **Day 40｜[Planner 的计划怎样真正可执行：DAG 校验、证据绑定与有界重规划](/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html)**
 - **Day 41｜[多个 Worker 查到不同答案怎么办：证据归并、冲突分级与 Critic 验收](/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html)**
+- **Day 42｜[AI 全栈开发第六周验收：从工具失败到多 Worker 裁决的一次故障演练](/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html)**
 
 补刊记录：Day 15–25 对应 2026 年 11 月 10–20 日的学习安排，于 11 月 21 日集中补刊；各文资料与面试题均标注实际检索日期。Day 26 对应 11 月 21 日。
 
@@ -137,7 +138,8 @@ comments: true
 - Day 39：[ReAct 观察驱动的步进、证据槽位与退出门槛](/articles/AI-Agent-ReAct-Observation-Progress-Stop-Contract.html)
 - Day 40：[Planner 计划快照、DAG 校验、依赖执行与有界重规划](/articles/AI-Agent-Planner-Executor-Plan-DAG-Replanning-Contract.html)
 - Day 41：[多 Worker 证据归并、冲突分级与 Critic 验收](/articles/AI-Agent-Worker-Join-Evidence-Conflict-Critic-Gate.html)
-- Day 42-44：第六周复盘与 Workflow 编排实践
+- Day 42：[第六周复盘、跨模式故障演练与八道小测](/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html)
+- Day 43-44：Workflow 编排实践
 - Day 45-51：任务状态机、暂停、取消、重试和可恢复执行
 - Day 52-56：短期记忆、长期记忆和上下文压缩
 - Day 57-60：MCP、Pi、Claude Code、ChatGPT Agent 对照实践与阶段项目二
