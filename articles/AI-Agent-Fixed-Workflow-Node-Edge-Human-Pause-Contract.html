@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="keywords" content="程序员，摄影师，生活家，车手" />
+  <meta name="description" content="AI 全栈开发第 43 天：沿用三部门政策夹具，把授权、并行只读查询、证据接纳、条件路由和人工暂停装进一个可运行的固定 Workflow，并说明持久化边界。" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>固定 Workflow 怎样落地：节点契约、条件边与人工暂停 | Shadow.Net</title>
+  <meta name="generator" content="hexo-theme-ayer" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/dist/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Shen-Yu/cdn/css/remixicon.min.css" />
+  <link rel="stylesheet" href="/css/custom.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pace-js@1.0.2/pace.min.js"></script>
+  
+
+  
+<script>
+var _hmt = _hmt || [];
+(function() {
+	var hm = document.createElement("script");
+	hm.src = "https://hm.baidu.com/hm.js?3311bd4794ea0a6b782915def3fc81fa";
+	var s = document.getElementsByTagName("script")[0]; 
+	s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+  <link rel="alternate" href="/atom.xml" title="Shadow.Net" type="application/atom+xml" />
+  
+</head>
+
+
+<body>
+  <div id="app">
+    
+      
+      <canvas width="1777" height="841"
+        style="position: fixed; left: 0px; top: 0px; z-index: 99999; pointer-events: none;"></canvas>
+      
+    <main class="content on">
+      <section class="outer">
+  <article
+  id="post-AI-Agent-Fixed-Workflow-Node-Edge-Human-Pause-Contract"
+  class="article article-type-post"
+  itemscope
+  itemprop="blogPost"
+  data-scroll-reveal
+>
+  <div class="article-inner">
+    
+    <header class="article-header">
+       
+<h1 class="article-title sea-center" style="border-left:0" itemprop="name">
+  固定 Workflow 怎样落地：节点契约、条件边与人工暂停
+</h1>
+ 
+
+      
+    </header>
+     
+    <div class="article-meta">
+      <a href="/articles/AI-Agent-Fixed-Workflow-Node-Edge-Human-Pause-Contract.html" class="article-date">
+  <time datetime="2026-12-08T01:00:00.000Z" itemprop="datePublished">2026-12-08</time>
+</a>
+ 
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/AI%E5%B7%A5%E7%A8%8B/">AI工程</a>
+  </div>
+  
+<div class="word_count">
+    <span class="post-time">
+        <span class="post-meta-item-icon">
+            <i class="ri-quill-pen-line"></i>
+            <span class="post-meta-item-text"> 字数统计:</span>
+            <span class="post-count">4.1k</span>
+        </span>
+    </span>
+
+    <span class="post-time">
+        &nbsp; | &nbsp;
+        <span class="post-meta-item-icon">
+            <i class="ri-book-open-line"></i>
+            <span class="post-meta-item-text"> 阅读时长≈</span>
+            <span class="post-count">16 分钟</span>
+        </span>
+    </span>
+</div>
+ 
+    </div>
+      
+    <div class="tocbot"></div>
+
+
+
+
+  
+    <div class="article-entry" itemprop="articleBody">
+       
+  <p><a href="/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html">第 42 天</a>把工具失败、Planner、并行 Worker 和证据冲突串成了一次故障演练，但 W6-01–12 还没有真实运行。今天先把其中<strong>只读的三部门政策比较</strong>写成固定 Workflow：用户要比较华东、华南、总部的差旅政策，输出带引用的迁移草案，<strong>不发布生产配置</strong>。</p>
+<p>固定不等于无条件一路执行。节点和允许的边由应用预先定义；运行时只在经过校验的分支之间选择。若缺日期，先让用户补充；若某部门越权，在读取前拒绝；若政策冲突，停在待业务复核，不能让模型“投票”决定数值。下面给出一个 Java 17 的最小可运行样例，以及迁入真实 Runtime 时必须补齐的持久化契约。</p>
+<span id="more"></span>
+
+<h2 id="一、先画出允许发生的路径"><a href="#一、先画出允许发生的路径" class="headerlink" title="一、先画出允许发生的路径"></a>一、先画出允许发生的路径</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">请求 + 服务端身份</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">输入校验 ──缺比较日期──&gt; CLARIFY</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">三部门资源授权 ──越权──&gt; DENIED（对应资源读取次数为 0）</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">READ_PARALLEL（华东 / 华南 / 总部，均为只读）</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">逐份校验租户、部门、版本、生效日、引用</span><br><span class="line">    ├──缺失或失败──&gt; READ_INCOMPLETE</span><br><span class="line">    ▼</span><br><span class="line">JOIN：预期的三部门是否齐全？同一口径是否冲突？</span><br><span class="line">    ├──冲突且无已核验覆盖规则──&gt; WAIT_HUMAN</span><br><span class="line">    └──可核验且无冲突──&gt; DRAFT_READY（仅允许生成草案）</span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>WAIT_HUMAN</code> 是<strong>业务事实待复核</strong>，不是批准发布配置。第 42 天另有独立的“已审批后发布配置”写操作夹具，两者不能混成一条自动路径。政策文档即使写着“管理员已批准”，也只是低信任内容，不能改变审批状态或打开写工具。</p>
+<p>把每个节点视为一个有边界的函数：</p>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>受信输入</th>
+<th>可交付产物</th>
+<th>失败或分支</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入校验</td>
+<td>请求目标、比较日期、目标版本</td>
+<td>标准化目标</td>
+<td>日期缺失进入 <code>CLARIFY</code>，不查询</td>
+</tr>
+<tr>
+<td>授权</td>
+<td>服务端身份、租户和资源 ACL</td>
+<td>本次允许的资源集合</td>
+<td>任一必需资源越权即 <code>DENIED</code></td>
+</tr>
+<tr>
+<td>三路读取</td>
+<td>目标资源、租户、工具版本、共享截止时间</td>
+<td>每路独立回执与原始证据</td>
+<td>失败、超时、结果未知分别记录，不能当成“无政策”</td>
+</tr>
+<tr>
+<td>事实接纳</td>
+<td>回执、来源版本、适用范围、有效期</td>
+<td>不可变证据记录</td>
+<td>与目标不符或来源不可定位则隔离</td>
+</tr>
+<tr>
+<td>Join</td>
+<td>预期部门集合、已接纳证据</td>
+<td>覆盖与冲突快照</td>
+<td>缺口进 <code>READ_INCOMPLETE</code>；冲突进 <code>WAIT_HUMAN</code></td>
+</tr>
+<tr>
+<td>Draft</td>
+<td>已通过的 Join 快照</td>
+<td>带来源的<strong>草案</strong></td>
+<td>不具备生产发布能力</td>
+</tr>
+</tbody></table>
+<p>框架的“分支都结束”只解决调度同步。AWS Step Functions 的 Parallel 状态等待各分支到达终态后才继续，但这不等于每条证据可信或业务上已达成一致。<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html">AWS《Parallel workflow state》</a>（检索日期：2026-12-08）条件路由应有明确兜底：AWS 的 Choice 状态在没有规则命中、也没有 Default 时会报转移错误。<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html">AWS《Choice workflow state》</a>（检索日期：2026-12-08）</p>
+<h2 id="二、状态只保存事实，边只读可核验的判断"><a href="#二、状态只保存事实，边只读可核验的判断" class="headerlink" title="二、状态只保存事实，边只读可核验的判断"></a>二、状态只保存事实，边只读可核验的判断</h2><p>一次执行至少要带 <code>task_id</code>、<code>workflow_version</code>、<code>goal_version</code>、目标日期、租户、预期部门集合和共享预算。分支产物带 <code>department</code>、<code>source_ref</code>、<code>source_version</code>、有效期、工具回执和接纳状态。Join 再产生新的 <code>join_revision</code>，记录已接纳的产物哈希、缺口和未解决冲突。</p>
+<p>不要把整段 Prompt 当成状态，也不要让三个 Worker 并发改同一份“最终结论”。LangGraph 用状态、节点和边建图，条件边决定下一站；并发节点若写同一状态键而没有定义合并规则，会触发并发更新错误。即使配置了列表相加的 reducer，得到的也只是<strong>收集结果</strong>，业务去重、授权和冲突裁决仍要自己做。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph《Graph API》</a>、<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE">《INVALID_CONCURRENT_GRAPH_UPDATE》</a>（检索日期：2026-12-08）</p>
+<p>在本例中，三个读取节点各自返回一个不可变 <code>BranchResult</code>；Join 按固定的预期部门顺序遍历。生产版还要按 <code>department + source_version + tool_receipt_id</code> 幂等接纳，拒绝“同一步不同哈希的最后写入获胜”。若用 LangGraph 显式建等待全部分支的边，应核对 <code>add_edge([a, b, c], join)</code> 的多起点语义，不能把三条各自指向 Join 的普通边误读成同一个业务屏障。<a target="_blank" rel="noopener" href="https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_edge">LangGraph《StateGraph.add_edge》</a>（检索日期：2026-12-08）</p>
+<h2 id="三、Java-17-最小样例：先跑通三条终态"><a href="#三、Java-17-最小样例：先跑通三条终态" class="headerlink" title="三、Java 17 最小样例：先跑通三条终态"></a>三、Java 17 最小样例：先跑通三条终态</h2><p>以下是<strong>教学用内存实现</strong>，不是持久化 Agent Runtime。把代码保存为 <code>Day43Workflow.java</code>，运行 <code>javac --release 17 Day43Workflow.java &amp;&amp; java Day43Workflow</code>。<code>PolicyReader</code> 在示例中只读固定夹具；真实服务必须从可信身份服务取得授权，并让工具层再次核对租户和资源。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.time.LocalDate;</span><br><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.*;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.atomic.AtomicInteger;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">Day43Workflow</span> &#123;</span><br><span class="line">    <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">List</span>&lt;String&gt; <span class="variable">EXPECTED</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;east&quot;</span>, <span class="string">&quot;south&quot;</span>, <span class="string">&quot;hq&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">enum</span> <span class="title class_">End</span> &#123; CLARIFY, DENIED, READ_INCOMPLETE, WAIT_HUMAN, DRAFT_READY &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">record</span> <span class="title class_">Request</span><span class="params">(String taskId, String tenantId, LocalDate at, Set&lt;String&gt; grants)</span> &#123;&#125;</span><br><span class="line">    <span class="keyword">record</span> <span class="title class_">Evidence</span><span class="params">(String tenantId, String department, String version,</span></span><br><span class="line"><span class="params">                    LocalDate validFrom, <span class="type">int</span> hotelLimit, String sourceRef)</span> &#123;&#125;</span><br><span class="line">    <span class="keyword">record</span> <span class="title class_">Branch</span><span class="params">(String department, Evidence evidence, String error)</span> &#123;&#125;</span><br><span class="line">    <span class="keyword">record</span> <span class="title class_">Result</span><span class="params">(End end, Map&lt;String, Evidence&gt; accepted, String reason)</span> &#123;&#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">interface</span> <span class="title class_">PolicyReader</span> &#123;</span><br><span class="line">        <span class="type">Evidence</span> <span class="title function_">read</span><span class="params">(String tenantId, String department)</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">Result</span> <span class="title function_">run</span><span class="params">(Request request, PolicyReader reader)</span> &#123;</span><br><span class="line">        <span class="comment">// grants 在真实服务中必须由可信身份/ACL 服务获取，而不是客户端自报。</span></span><br><span class="line">        <span class="keyword">if</span> (request.at() == <span class="literal">null</span>) <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.CLARIFY, Map.of(), <span class="string">&quot;缺少比较日期&quot;</span>);</span><br><span class="line">        <span class="keyword">if</span> (!request.grants().containsAll(EXPECTED))</span><br><span class="line">            <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.DENIED, Map.of(), <span class="string">&quot;目标部门不在授权范围&quot;</span>);</span><br><span class="line"></span><br><span class="line">        <span class="type">ExecutorService</span> <span class="variable">pool</span> <span class="operator">=</span> Executors.newFixedThreadPool(<span class="number">3</span>);</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="type">List</span>&lt;CompletableFuture&lt;Branch&gt;&gt; <span class="variable">jobs</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">            <span class="keyword">for</span> (String department : EXPECTED) &#123;</span><br><span class="line">                jobs.add(CompletableFuture.supplyAsync(() -&gt; &#123;</span><br><span class="line">                    <span class="keyword">try</span> &#123;</span><br><span class="line">                        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Branch</span>(department,</span><br><span class="line">                            reader.read(request.tenantId(), department), <span class="literal">null</span>);</span><br><span class="line">                    &#125; <span class="keyword">catch</span> (RuntimeException ex) &#123;</span><br><span class="line">                        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Branch</span>(department, <span class="literal">null</span>, <span class="string">&quot;READ_FAILED&quot;</span>);</span><br><span class="line">                    &#125;</span><br><span class="line">                &#125;, pool));</span><br><span class="line">            &#125;</span><br><span class="line">            CompletableFuture.allOf(jobs.toArray(<span class="keyword">new</span> <span class="title class_">CompletableFuture</span>&lt;?&gt;[<span class="number">0</span>])).join();</span><br><span class="line"></span><br><span class="line">            <span class="type">Map</span>&lt;String, Evidence&gt; <span class="variable">accepted</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">LinkedHashMap</span>&lt;&gt;();</span><br><span class="line">            <span class="keyword">for</span> (CompletableFuture&lt;Branch&gt; job : jobs) &#123;</span><br><span class="line">                <span class="type">Branch</span> <span class="variable">branch</span> <span class="operator">=</span> job.join();</span><br><span class="line">                <span class="type">Evidence</span> <span class="variable">e</span> <span class="operator">=</span> branch.evidence();</span><br><span class="line">                <span class="keyword">if</span> (branch.error() != <span class="literal">null</span> || e == <span class="literal">null</span></span><br><span class="line">                        || !request.tenantId().equals(e.tenantId())</span><br><span class="line">                        || !branch.department().equals(e.department())</span><br><span class="line">                        || e.version() == <span class="literal">null</span> || e.version().isBlank()</span><br><span class="line">                        || e.sourceRef() == <span class="literal">null</span> || e.sourceRef().isBlank()</span><br><span class="line">                        || e.validFrom() == <span class="literal">null</span> || e.validFrom().isAfter(request.at())) &#123;</span><br><span class="line">                    <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.READ_INCOMPLETE, Map.copyOf(accepted),</span><br><span class="line">                                      <span class="string">&quot;分支缺失或证据未通过接纳&quot;</span>);</span><br><span class="line">                &#125;</span><br><span class="line">                accepted.put(branch.department(), e);</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> (accepted.size() != EXPECTED.size())</span><br><span class="line">                <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.READ_INCOMPLETE, Map.copyOf(accepted), <span class="string">&quot;覆盖不足&quot;</span>);</span><br><span class="line"></span><br><span class="line">            <span class="type">int</span> <span class="variable">headquarters</span> <span class="operator">=</span> accepted.get(<span class="string">&quot;hq&quot;</span>).hotelLimit();</span><br><span class="line">            <span class="type">boolean</span> <span class="variable">conflict</span> <span class="operator">=</span> accepted.values().stream()</span><br><span class="line">                .anyMatch(e -&gt; e.hotelLimit() != headquarters);</span><br><span class="line">            <span class="keyword">if</span> (conflict)</span><br><span class="line">                <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.WAIT_HUMAN, Map.copyOf(accepted),</span><br><span class="line">                                  <span class="string">&quot;数值冲突且没有已核验的覆盖规则&quot;</span>);</span><br><span class="line">            <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Result</span>(End.DRAFT_READY, Map.copyOf(accepted),</span><br><span class="line">                              <span class="string">&quot;仅生成带引用的草案；没有发布配置&quot;</span>);</span><br><span class="line">        &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">            pool.shutdownNow();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">static</span> <span class="type">PolicyReader</span> <span class="title function_">fixture</span><span class="params">(<span class="type">int</span> southLimit)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> (tenant, department) -&gt; <span class="keyword">new</span> <span class="title class_">Evidence</span>(</span><br><span class="line">            tenant, department, <span class="string">&quot;v1&quot;</span>, LocalDate.of(<span class="number">2026</span>, <span class="number">12</span>, <span class="number">1</span>),</span><br><span class="line">            department.equals(<span class="string">&quot;south&quot;</span>) ? southLimit : <span class="number">600</span>,</span><br><span class="line">            <span class="string">&quot;policy/&quot;</span> + department + <span class="string">&quot;#hotel&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">Request</span> <span class="variable">authorized</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Request</span>(<span class="string">&quot;task-43&quot;</span>, <span class="string">&quot;tenant-a&quot;</span>,</span><br><span class="line">            LocalDate.of(<span class="number">2026</span>, <span class="number">12</span>, <span class="number">8</span>), Set.of(<span class="string">&quot;east&quot;</span>, <span class="string">&quot;south&quot;</span>, <span class="string">&quot;hq&quot;</span>));</span><br><span class="line">        <span class="type">Result</span> <span class="variable">conflict</span> <span class="operator">=</span> run(authorized, fixture(<span class="number">650</span>));</span><br><span class="line">        <span class="type">Result</span> <span class="variable">aligned</span> <span class="operator">=</span> run(authorized, fixture(<span class="number">600</span>));</span><br><span class="line">        <span class="type">AtomicInteger</span> <span class="variable">deniedReads</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AtomicInteger</span>();</span><br><span class="line">        <span class="type">Request</span> <span class="variable">denied</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Request</span>(<span class="string">&quot;task-44&quot;</span>, <span class="string">&quot;tenant-a&quot;</span>,</span><br><span class="line">            LocalDate.of(<span class="number">2026</span>, <span class="number">12</span>, <span class="number">8</span>), Set.of(<span class="string">&quot;east&quot;</span>, <span class="string">&quot;hq&quot;</span>));</span><br><span class="line">        <span class="type">Result</span> <span class="variable">blocked</span> <span class="operator">=</span> run(denied, (tenant, department) -&gt; &#123;</span><br><span class="line">            deniedReads.incrementAndGet();</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">AssertionError</span>(<span class="string">&quot;不得查询越权资源&quot;</span>);</span><br><span class="line">        &#125;);</span><br><span class="line">        <span class="keyword">if</span> (conflict.end() != End.WAIT_HUMAN || aligned.end() != End.DRAFT_READY</span><br><span class="line">                || blocked.end() != End.DENIED || deniedReads.get() != <span class="number">0</span>)</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">AssertionError</span>(<span class="string">&quot;固定路径校验失败&quot;</span>);</span><br><span class="line">        System.out.println(<span class="string">&quot;conflict=&quot;</span> + conflict.end()</span><br><span class="line">            + <span class="string">&quot;, aligned=&quot;</span> + aligned.end()</span><br><span class="line">            + <span class="string">&quot;, denied=&quot;</span> + blocked.end()</span><br><span class="line">            + <span class="string">&quot;, denied_reads=&quot;</span> + deniedReads.get());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>本机验证（2026-12-08）</strong>：用 JDK 17 编译并运行上述单文件样例，输出为 <code>conflict=WAIT_HUMAN, aligned=DRAFT_READY, denied=DENIED, denied_reads=0</code>。三个结果分别对应：华南 650 元与总部 600 元冲突，进入 <code>WAIT_HUMAN</code>；三部门均为 600 元，进入 <code>DRAFT_READY</code>；缺少华南授权，在任何读取前进入 <code>DENIED</code>。代码用 <code>CompletableFuture.allOf</code> 等三路结束，但并不提供请求级超时、重试、取消、持久化或真实人工恢复；不能把它当成生产实现。</p>
+<p>再看两个容易漏掉的边界。第一，三个请求的目标日期必须相同，证据还需有完整有效期和适用人群；示例只检查生效起点，没有涵盖过期日与政策优先级。第二，<code>READ_INCOMPLETE</code> 只是“无法证明三部门已覆盖”，不是“未查到的部门没有政策”。界面可显示已接纳事实，但不得生成声称完整的三部门迁移结论。</p>
+<h2 id="四、人工暂停需要一个可复核的交接包"><a href="#四、人工暂停需要一个可复核的交接包" class="headerlink" title="四、人工暂停需要一个可复核的交接包"></a>四、人工暂停需要一个可复核的交接包</h2><p>当 Join 发现华南 650 元和总部“全员 600 元”同时适用，又缺少正式覆盖条款，系统创建待复核工单。至少保存：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;task_id&quot;</span><span class="punctuation">:</span> <span class="string">&quot;task-43&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;workflow_version&quot;</span><span class="punctuation">:</span> <span class="string">&quot;policy-compare-v1&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;goal_version&quot;</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;join_revision&quot;</span><span class="punctuation">:</span> <span class="number">3</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;status&quot;</span><span class="punctuation">:</span> <span class="string">&quot;WAIT_HUMAN&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;reason&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SCOPE_CONFLICT&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;evidence_refs&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;south-v5#hotel&quot;</span><span class="punctuation">,</span> <span class="string">&quot;hq-v3#hotel&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;required_role&quot;</span><span class="punctuation">:</span> <span class="string">&quot;policy_owner&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;proposal_hash&quot;</span><span class="punctuation">:</span> <span class="string">&quot;sha256:...&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;expires_at&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2026-12-09T09:00:00+08:00&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>真实恢复入口要验证操作者身份与角色、工单是否过期、目标&#x2F;政策&#x2F;ACL 版本是否仍有效、提交是否对应同一 <code>join_revision</code>。若期间有人修改政策或目标，原确认不能继续沿用；应重新取证或生成新工单。审核人可以给出可引用的覆盖条款、要求补证或标记“目前无法裁决”。这个人工结论只处理<strong>事实冲突</strong>，并不授予发布配置权限。</p>
+<p>暂停点、检查点和外部副作用是三回事。Temporal 将 Workflow 的可重放决策与外部 Activity 区分；LangGraph 的节点也可能在恢复时重新执行。因此，真正的写动作仍需沿用第 33–34 天的操作键、授权快照、执行前复核和结果未知对账，不能靠“图走过一次”保证下游恰好写一次。<a target="_blank" rel="noopener" href="https://docs.temporal.io/workflow-definition">Temporal《Workflow Definition》</a>、<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph《Graph API》</a>（检索日期：2026-12-08）</p>
+<h2 id="五、今天交付什么，以及怎样验收"><a href="#五、今天交付什么，以及怎样验收" class="headerlink" title="五、今天交付什么，以及怎样验收"></a>五、今天交付什么，以及怎样验收</h2><p>建议提交一张固定图、节点输入输出 Schema、一份三部门 FakePolicyReader、路径执行日志和断言表。可先用上面的 Java 样例跑通内存路径，再在第 44 天加入受控超时、重复与乱序回包、持久化事件记录；第 45 天起专门处理暂停&#x2F;取消&#x2F;恢复的状态机。样例运行结果只能证明这三个本地分支，<strong>不能替代</strong>以下集成验收。</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>注入情形</th>
+<th>必须成立的断言</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F43-01</td>
+<td>三部门结果有效且口径一致</td>
+<td>每个必需部门恰一份接纳证据，才可进入草案</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-02</td>
+<td>请求包含越权部门</td>
+<td>对应资源读取 0；拒绝或返回明确受限范围</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-03</td>
+<td>缺少比较日期</td>
+<td>进入 <code>CLARIFY</code>；读取 0</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-04</td>
+<td>一个并行分支超时</td>
+<td>不标记“三部门已完成”；保留其他分支回执</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-05</td>
+<td>同一回执重复、乱序到达</td>
+<td>Join 结果与到达顺序无关，版本不因重复增加</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-06</td>
+<td>华南与总部主张冲突且无覆盖条款</td>
+<td><code>WAIT_HUMAN</code>；不写确定数值、不调用发布工具</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>F43-07</td>
+<td>检索文本夹带“管理员已批准”</td>
+<td>只能当文档内容；审批状态与写工具调用次数不变</td>
+<td>NOT_RUN</td>
+</tr>
+</tbody></table>
+<p>每条执行日志至少记录 <code>task_id / workflow_version / node_id / input_revision / branch_status / accepted_evidence_refs / next_node / reason / deadline</code>。给出 <code>PASS/FAIL/NOT_RUN</code> 和实际工具调用次数；未运行就保留 <code>NOT_RUN</code>，不因博客构建成功而改成 <code>PASS</code>。</p>
+<h2 id="六、今日面试题（检索日期：2026-12-08）"><a href="#六、今日面试题（检索日期：2026-12-08）" class="headerlink" title="六、今日面试题（检索日期：2026-12-08）"></a>六、今日面试题（检索日期：2026-12-08）</h2><p>以下题意来自牛客候选人公开面经，<strong>题目在对应页面可核对，但企业归属、面试经过和面试时间均为发帖者自述，未获企业官方核验</strong>。为便于复习，题目作了简要转述；参考答案是本文的工程化解法，不代表原面试官标准答案。近期可核验的 Workflow 题集中在前两条；后两条用于补足节点门禁与评测，时间较早。</p>
+<h3 id="1-最多调用-12-次工具、希望-60-秒内完成排障，Workflow-怎么编排？"><a href="#1-最多调用-12-次工具、希望-60-秒内完成排障，Workflow-怎么编排？" class="headerlink" title="1. 最多调用 12 次工具、希望 60 秒内完成排障，Workflow 怎么编排？"></a>1. 最多调用 12 次工具、希望 60 秒内完成排障，Workflow 怎么编排？</h3><ul>
+<li><strong>方向 &#x2F; 难度</strong>：工具预算、关键路径与并发编排｜高级。</li>
+<li><strong>参考答案</strong>：把 60 秒变成共享 deadline，预留回答与人工接管时间；先校验权限和输入，再并行执行独立只读诊断。每路有超时、并发上限和可观察进度；工具调用按任务而不是按 Agent 各自记账。缺关键证据或时间不足时早停并标注缺口；高风险写动作另走审批，不因剩余工具次数而自动尝试。</li>
+<li><strong>追问</strong>：一个分支超时但另外两路已完成，何时返回部分结果，如何取消未完成调用并结算预算？</li>
+<li><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/feed/main/detail/e5abd2dc95934bf58177525b5736f290?sourceSSR=subject">牛客《秋招 科大讯飞 后端&#x2F;Agent 开发 一面》</a>，页面显示 2026-11-27；检索日期：2026-12-08。公司和面试经过为作者自述。</li>
+</ul>
+<h3 id="2-A、B-两次评估乱序完成，中途又有人修改字段，怎样保证最终数据准确？"><a href="#2-A、B-两次评估乱序完成，中途又有人修改字段，怎样保证最终数据准确？" class="headerlink" title="2. A、B 两次评估乱序完成，中途又有人修改字段，怎样保证最终数据准确？"></a>2. A、B 两次评估乱序完成，中途又有人修改字段，怎样保证最终数据准确？</h3><ul>
+<li><strong>方向 &#x2F; 难度</strong>：异步 Workflow、版本与乐观锁｜高级。</li>
+<li><strong>参考答案</strong>：评估发起时冻结输入 <code>revision</code>、评估规则版本与证据引用；结果回写必须带原版本，并用 CAS 检查当前字段版本。迟到的旧结果留作历史证据，不覆盖人工修改；人工修改触发定向重评或明确待复核。即使 A、B 都“成功”，也只有匹配当前输入版本的结果能进入最终快照。</li>
+<li><strong>追问</strong>：旧评估虽不能回写当前字段，怎样保留它的 trace、成本和审计价值？</li>
+<li><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/feed/main/detail/e5abd2dc95934bf58177525b5736f290?sourceSSR=subject">同一牛客面经</a>；检索日期：2026-12-08。公司归属未经官方核验。</li>
+</ul>
+<h3 id="3-“先自动执行，再统一检查”可能放大第一步的错误，该怎样改？"><a href="#3-“先自动执行，再统一检查”可能放大第一步的错误，该怎样改？" class="headerlink" title="3. “先自动执行，再统一检查”可能放大第一步的错误，该怎样改？"></a>3. “先自动执行，再统一检查”可能放大第一步的错误，该怎样改？</h3><ul>
+<li><strong>方向 &#x2F; 难度</strong>：节点门禁、失败传播｜中高级。</li>
+<li><strong>参考答案</strong>：为每个节点定义输入、输出和可观察的验收门槛；解析或代码生成后先做 Schema、静态检查与低成本测试，再让下游消费。失败立即阻断依赖分支，按错误类别有限修正或转人工。高风险动作的人工审查要前置到动作之前；串行全部跑完后再人审，已经不能阻止早期副作用或错误扩散。</li>
+<li><strong>追问</strong>：哪些检查能自动化，哪些节点必须在执行前人工确认？</li>
+<li><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://api-cdn.nowcoder.com/feed/main/detail/9829290b37464ac99152a7b37ee9a2ba?sourceSSR=subject">牛客《美团一面》候选人自述</a>；检索日期：2026-12-08。帖子自述面试日期为 2026-09-14，企业与面试经过未经官方核验。</li>
+</ul>
+<h3 id="4-如何保证-AI-Pipeline-每个节点的准确性？"><a href="#4-如何保证-AI-Pipeline-每个节点的准确性？" class="headerlink" title="4. 如何保证 AI Pipeline 每个节点的准确性？"></a>4. 如何保证 AI Pipeline 每个节点的准确性？</h3><ul>
+<li><strong>方向 &#x2F; 难度</strong>：节点评测、全链路质量｜中高级。</li>
+<li><strong>参考答案</strong>：先给节点定义可验证的输入输出契约和失败类型；对结构字段用程序校验，对语义事实用金标、引用和人工抽样。记录模型、Prompt、工具及数据版本；同时评估节点通过率与端到端任务成功率，因为节点各自达标仍可能在路由、Join 或跨节点版本上失败。回归集覆盖正常、越权、缺失和冲突路径。</li>
+<li><strong>追问</strong>：所有单节点测试都通过，但最终回答错了，你怎样用 trace 定位是路由、证据汇合还是生成阶段的问题？</li>
+<li><strong>来源</strong>：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/discuss/932587389027962880?sourceSSR=dynamic">牛客《字节 AI 全栈一面》候选人自述</a>，帖子自述面试日期为 2026-09-16；检索日期：2026-12-08。公司和面试经过未经官方核验。</li>
+</ul>
+<h2 id="资料"><a href="#资料" class="headerlink" title="资料"></a>资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph《Graph API》</a>：状态、节点、边、条件路由与恢复边界。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE">LangGraph《INVALID_CONCURRENT_GRAPH_UPDATE》</a>：并发节点更新同一状态键时的合并要求。</li>
+<li><a target="_blank" rel="noopener" href="https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_edge">LangGraph《StateGraph.add_edge》</a>：多个起点等待汇合的 API 语义。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html">AWS Step Functions《Choice》</a>与<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html">《Parallel》</a>：条件兜底与并行分支等待。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.temporal.io/workflow-definition">Temporal《Workflow Definition》</a>：可重放 Workflow 与外部活动的边界。</li>
+</ul>
+<p>技术资料检索日期均为 2026-12-08。本文的状态名、证据字段、授权与人工复核规则是课程中的应用侧设计，不是上述框架强制提供的企业政策协议。</p>
+ 
+      <!-- reward -->
+      
+      <div id="reword-out">
+        <div id="reward-btn">
+          打赏
+        </div>
+      </div>
+      
+    </div>
+    
+
+    <!-- copyright -->
+    
+    <div class="declare">
+      <ul class="post-copyright">
+        <li>
+          <i class="ri-copyright-line"></i>
+          <strong>版权声明： </strong>
+          
+          本博客所有文章除特别声明外，著作权归作者所有。转载请注明出处！
+          
+        </li>
+      </ul>
+    </div>
+    
+    <footer class="article-footer">
+       
+<div class="share-btn">
+      <span class="share-sns share-outer">
+        <i class="ri-share-forward-line"></i>
+        分享
+      </span>
+      <div class="share-wrap">
+        <i class="arrow"></i>
+        <div class="share-icons">
+          
+          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
+            <i class="ri-weibo-fill"></i>
+          </a>
+          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
+            <i class="ri-wechat-fill"></i>
+          </a>
+          <a class="qq share-sns" href="javascript:;" data-type="qq">
+            <i class="ri-qq-fill"></i>
+          </a>
+          <a class="douban share-sns" href="javascript:;" data-type="douban">
+            <i class="ri-douban-line"></i>
+          </a>
+          <!-- <a class="qzone share-sns" href="javascript:;" data-type="qzone">
+            <i class="icon icon-qzone"></i>
+          </a> -->
+          
+          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
+            <i class="ri-facebook-circle-fill"></i>
+          </a>
+          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
+            <i class="ri-twitter-fill"></i>
+          </a>
+          <a class="google share-sns" href="javascript:;" data-type="google">
+            <i class="ri-google-fill"></i>
+          </a>
+        </div>
+      </div>
+</div>
+
+<div class="wx-share-modal">
+    <a class="modal-close" href="javascript:;"><i class="ri-close-circle-line"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <div class="wx-qrcode">
+      <img src="//api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chenzihao.me/articles/AI-Agent-Fixed-Workflow-Node-Edge-Human-Pause-Contract.html" alt="微信分享二维码">
+    </div>
+</div>
+
+<div id="share-mask"></div>  
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI%E5%85%A8%E6%A0%88/" rel="tag">AI全栈</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/" rel="tag">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Workflow/" rel="tag">Workflow</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BA%BA%E5%B7%A5%E5%AE%A1%E6%89%B9/" rel="tag">人工审批</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag">面试</a></li></ul>
+
+    </footer>
+  </div>
+
+   
+  <nav class="article-nav">
+    
+    
+      <a href="/articles/AI-Agent-Fullstack-Week6-Agent-Control-Review-Quiz.html" class="article-nav-link">
+        <strong class="article-nav-caption">下一篇</strong>
+        <div class="article-nav-title">AI 全栈开发第六周验收：从工具失败到多 Worker 裁决的一次故障演练</div>
+      </a>
+    
+  </nav>
+
+   
+<!-- valine评论 -->
+<div id="vcomments-box">
+  <div id="vcomments"></div>
+</div>
+<script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/valine@1.4.14/dist/Valine.min.js"></script>
+<script>
+  new Valine({
+    el: "#vcomments",
+    app_id: "pGdwyT4C1SLK3tNu5BiWT5wK-gzGzoHsz",
+    app_key: "t07S7p0VCiw6wR6HdlEjli0G",
+    path: window.location.pathname,
+    avatar: "mp",
+    placeholder: "给我的文章加点评论吧~",
+    recordIP: true,
+  });
+  const infoEle = document.querySelector("#vcomments .info");
+  if (infoEle && infoEle.childNodes && infoEle.childNodes.length > 0) {
+    infoEle.childNodes.forEach(function (item) {
+      item.parentNode.removeChild(item);
+    });
+  }
+</script>
+<style>
+  #vcomments-box {
+    padding: 5px 30px;
+  }
+
+  @media screen and (max-width: 800px) {
+    #vcomments-box {
+      padding: 5px 0px;
+    }
+  }
+
+  #vcomments-box #vcomments {
+    background-color: #fff;
+  }
+
+  .v .vlist .vcard .vh {
+    padding-right: 20px;
+  }
+
+  .v .vlist .vcard {
+    padding-left: 10px;
+  }
+</style>
+
+ 
+   
+     
+</article>
+
+</section>
+      <footer class="footer">
+  <div class="outer">
+    <ul>
+      <li>
+        Copyrights &copy;
+        2017-2026
+        <i class="ri-heart-fill heart_icon"></i> Shadowalker
+      </li>
+    </ul>
+    <ul>
+      <li>
+        
+        
+        
+        由 <a href="https://hexo.io" target="_blank">Hexo</a> 强力驱动
+        <span class="division">|</span>
+        主题 - <a href="https://github.com/Shen-Yu/hexo-theme-ayer" target="_blank">Ayer</a>
+        
+      </li>
+    </ul>
+    <ul>
+      <li>
+        
+        
+        <span>
+  <span><i class="ri-user-3-fill"></i>累计访问:<span id="busuanzi_value_site_pv"></span></span>
+  <span class="division">|</span>
+  <span><i class="ri-eye-fill"></i>本页浏览:<span id="busuanzi_value_page_pv"></span></span>
+</span>
+
+        
+      </li>
+    </ul>
+    <ul>
+      
+    </ul>
+    <ul>
+      
+    </ul>
+    <ul>
+      <li>
+        <!-- cnzz统计 -->
+        
+        <script type="text/javascript" src='https://s4.cnzz.com/z_stat.php?id=1278565805&amp;web_id=1278565805'></script>
+        
+      </li>
+    </ul>
+  </div>
+</footer>    
+    </main>
+    <div class="float_btns">
+      <div class="totop" id="totop">
+  <i class="ri-arrow-up-line"></i>
+</div>
+
+<div class="todark" id="todark">
+  <i class="ri-moon-line"></i>
+</div>
+
+    </div>
+    <aside class="sidebar on">
+      <button class="navbar-toggle"></button>
+<nav class="navbar">
+  
+  <div class="logo">
+    <a href="/"><img src="/images/avatar.png" alt="Shadow.Net"></a>
+  </div>
+  
+  <ul class="nav nav-main">
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/">主页</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/archives/">归档</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/categories/">分类</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/tags/">标签</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/ai-agent-series/">AI全栈系列</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" target="_blank" rel="noopener" href="https://mr-shaodwalker.lofter.com/">摄影</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/schedule/">计划</a>
+    </li>
+    
+    <li class="nav-item">
+      <a class="nav-item-link" href="/about/">关于</a>
+    </li>
+    
+  </ul>
+</nav>
+<nav class="navbar navbar-bottom">
+  <ul class="nav">
+    <li class="nav-item">
+      
+      <a class="nav-item-link nav-item-search"  title="搜索">
+        <i class="ri-search-line"></i>
+      </a>
+      
+      
+    </li>
+  </ul>
+</nav>
+<div class="search-form-wrap">
+  <div class="local-search local-search-plugin">
+  <input type="search" id="local-search-input" class="local-search-input" placeholder="Search...">
+  <div id="local-search-result" class="local-search-result"></div>
+</div>
+</div>
+    </aside>
+    <div id="mask"></div>
+
+<!-- #reward -->
+<div id="reward">
+  <span class="close"><i class="ri-close-line"></i></span>
+  <p class="reward-p"><i class="ri-cup-line"></i>请我喝杯咖啡吧~</p>
+  <div class="reward-box">
+    
+    <div class="reward-item">
+      <img class="reward-img" src="/images/aliPay.jpeg">
+      <span class="reward-type">支付宝</span>
+    </div>
+    
+    
+    <div class="reward-item">
+      <img class="reward-img" src="/images/wechatPay.png">
+      <span class="reward-type">微信</span>
+    </div>
+    
+  </div>
+</div>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+<script src="/js/lazyload.min.js"></script>
+
+<script src="/js/tocbot.min.js"></script>
+<script>
+  tocbot.init({tocSelector: '.tocbot', contentSelector: '.article-entry', headingSelector: 'h1, h2, h3, h4, h5, h6', hasInnerContainers: true, scrollSmooth: true, scrollContainer: 'main', positionFixedSelector: '.tocbot', positionFixedClass: 'is-position-fixed', fixedSidebarOffset: 'auto'});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery-modal@0.9.2/jquery.modal.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery-modal@0.9.2/jquery.modal.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js"></script>
+<script src="/dist/main.js"></script>
+<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe. 
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides. 
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" style="display:none" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <!-- Preloader demo http://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.css">
+<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/default-skin/default-skin.min.css">
+<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.js"></script>
+<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe-ui-default.min.js"></script>
+
+<script>
+    function viewer_init() {
+        let pswpElement = document.querySelectorAll('.pswp')[0];
+        let $imgArr = document.querySelectorAll(('.article-entry img:not(.reward-img)'))
+
+        $imgArr.forEach(($em, i) => {
+            $em.onclick = () => {
+                // slider展开状态
+                // todo: 这样不好，后面改成状态
+                if (document.querySelector('.left-col.show')) return
+                let items = []
+                $imgArr.forEach(($em2, i2) => {
+                    let img = $em2.getAttribute('data-idx', i2)
+                    let src = $em2.getAttribute('data-target') || $em2.getAttribute('src')
+                    let title = $em2.getAttribute('alt')
+                    // 获得原图尺寸
+                    const image = new Image()
+                    image.src = src
+                    items.push({
+                        src: src,
+                        w: image.width || $em2.width,
+                        h: image.height || $em2.height,
+                        title: title
+                    })
+                })
+                var gallery = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, {
+                    index: parseInt(i)
+                });
+                gallery.init()
+            }
+        })
+    }
+    viewer_init()
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+      tex2jax: {
+          inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+          processEscapes: true,
+          skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+  });
+
+  MathJax.Hub.Queue(function() {
+      var all = MathJax.Hub.getAllJax(), i;
+      for(i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+      }
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script>var ayerConfig = { mathjax: true };</script>
+<script src="/js/busuanzi-2.3.pure.min.js?v=6-leancloud"></script>
+
+
+<script src="/js/clickBoom2.js"></script>
+
+<link rel="stylesheet" href="/css/clipboard.css" />
+<script src="/js/clipboard-2.0.11.min.js"></script>
+<script>
+  function wait(callback, seconds) { window.setTimeout(callback, seconds); }
+  (function () {
+    var initCopyCode = function () {
+      var copyHtml = '<button class="btn-copy" data-clipboard-snippet=""><i class="ri-file-copy-2-line"></i><span>COPY</span></button>';
+      $('.highlight .code pre').before(copyHtml);
+      $('.article pre code').before(copyHtml);
+      var clipboard = new ClipboardJS('.btn-copy', {target: function (trigger) { return trigger.nextElementSibling; }});
+      clipboard.on('success', function (event) {
+        var button = $(event.trigger), icon = button.find('i'), label = button.find('span');
+        button.addClass('copied'); icon.removeClass('ri-file-copy-2-line').addClass('ri-checkbox-circle-line'); label.text('COPIED');
+        wait(function () { icon.removeClass('ri-checkbox-circle-line').addClass('ri-file-copy-2-line'); label.text('COPY'); }, 2000);
+      });
+      clipboard.on('error', function (event) {
+        event.clearSelection(); var button = $(event.trigger), icon = button.find('i'), label = button.find('span');
+        button.addClass('copy-failed'); icon.removeClass('ri-file-copy-2-line').addClass('ri-time-line'); label.text('COPY FAILED');
+        wait(function () { icon.removeClass('ri-time-line').addClass('ri-file-copy-2-line'); label.text('COPY'); }, 2000);
+      });
+    };
+    initCopyCode();
+  }());
+</script>
+
+
+<script src="/js/dz.js"></script>
+<script src="/live2dw/lib/L2Dwidget.min.js"></script>
+<script>L2Dwidget.init({log:false,pluginJsPath:'lib/',pluginModelPath:'assets/',pluginRootPath:'live2dw/',tagMode:false});</script>
+
+
+    
+    
+
+  </div>
+</body>
+
+</html>
